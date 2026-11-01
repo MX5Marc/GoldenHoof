@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<handTool type="ghFencePost">
+    <storeData>
+        <name>Golden Hoof Fence Post</name>
+        <functions><function>Place temporary grazing fences. Primary: start/finish. Secondary: cancel/remove.</function></functions>
+        <image>icon_fencePostTool.dds</image>
+        <price>0</price><lifetime>1000</lifetime><dailyUpkeep>0</dailyUpkeep>
+        <brand>NONE</brand><species>HANDTOOL</species><category>handtoolsAnimals</category>
+        <showInStore>true</showInStore><canBeSold>true</canBeSold>
+    </storeData>
+    <base mass="0.5" canBeDropped="false">
+        <typeDesc>Grazing fence post</typeDesc>
+        <filename>fencePostTool.i3d</filename>
+        <graphics node="0>0" lockFirstPerson="true"/>
+        <handNode node="0>1"/><firstPersonNode node="0>2"/>
+    </base>
+</handTool>

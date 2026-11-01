@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="110">
+    <author>Derwen Modding</author>
+    <version>0.3.14.1</version>
+    <title>
+        <en>Golden Hoof</en>
+    </title>
+    <description>
+        <en><![CDATA[Unload sheep from a compatible livestock trailer into owned winter cereal fields or harvested maize-stubble fields for temporary grazing. Golden Hoof uses the field as the grazing boundary, preserves real animal clusters, and uses native GIANTS animal visuals for animated sheep, lambs and goats. Winter cereals retain their seasonal and growth-stage grazing window. Maize is accepted only in its harvested cut/stubble state and provides a smaller residue feed allowance without removing the visible stubble. Grazing prioritises removing weeds at each feeding patch before any crop trampling is applied, helping the field benefit from sheep grazing while limiting yield loss. Grazing can also add small field benefits, and animals can be reloaded into a compatible trailer when grazing is finished. Livestock transfers are server-authoritative for multiplayer safety, with active grazing sessions synchronized to connected players. A basegame-style information HUD shows the flock, available feed, grazing cover and current status while the player is in an active field. Feed consumption follows the in-game environment clock, including accelerated time and sleeping. Grazing nutrition is applied to the real stored animals through their native health update, while wool, milk and other products remain husbandry-only. When Sheep Pasture Welfare is installed, each field receives a persistent welfare profile: condition can reduce the initial forage allowance, welfare pressure can influence the daily health factor, and Condition, Wetness, Poaching and Welfare are added to the information HUD. With Precision Farming active, grazing deposits a small organic-nitrogen reward into its nitrogen map; without Precision Farming, Golden Hoof retains its normal basegame fertiliser-state benefit. When Animal Herding Lite is installed, active Golden Hoof flocks can be manually herded between compatible husbandries and valid grazing fields while retaining their real animal-cluster data. The optional LSFM Animal Transport Pack integration can also move selected animals between the player's driven flock and valid Golden Hoof fields through the shared transaction contract.]]></en>
+    </description>
+    <contributor>Eire Agri Modding - for the electric fence model</contributor>
+    <iconFilename>icon_GoldenHoof.dds</iconFilename>
+    <multiplayer supported="true" />
+    <extraSourceFiles>
+        <sourceFile filename="scripts/shared/DerwenFarmingAPI.lua" />
+        <sourceFile filename="scripts/shared/DerwenGrazingBoundary.lua" />
+        <sourceFile filename="scripts/DerwenFieldGrazing.lua" />
+        <sourceFile filename="scripts/GoldenHoofStripGrazing.lua" />
+        <sourceFile filename="scripts/integration/DerwenFarmingIntegration.lua" />
+        <sourceFile filename="scripts/DerwenHerdingBridge.lua" />
+    </extraSourceFiles>
+    <inputBinding>
+        <actionBinding action="GoldenHoofFenceClear"><binding device="KB_MOUSE_DEFAULT" input="KEY_lalt KEY_f"/></actionBinding>
+        <actionBinding action="GoldenHoofFenceMove"><binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_m"/></actionBinding>
+        <actionBinding action="GoldenHoofFenceAction"><binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_f"/></actionBinding>
+        <actionBinding action="DerwenFieldGrazingAction">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_r"/>
+        </actionBinding>
+    </inputBinding>
+    <actions>
+        <action name="GoldenHoofFenceClear"/>
+        <action name="GoldenHoofFenceMove"/>
+        <action name="GoldenHoofFenceAction"/>
+        <action name="DerwenFieldGrazingAction"/>
+    </actions>
+<l10n>
+    <text name="input_GoldenHoofFenceClear"><en>Golden Hoof remove nearest fence / cancel preview</en></text>
+    <text name="input_GoldenHoofFenceMove"><en>Golden Hoof move nearest fence</en></text>
+    <text name="input_GoldenHoofFenceAction"><en>Golden Hoof start/finish temporary fence</en></text>
+    <text name="input_DerwenFieldGrazingAction"><en>Golden Hoof load/unload animals</en></text>
+    <text name="gh_settings_header"><en>Golden Hoof</en></text>
+    <text name="gh_settings_fieldBenefit_label"><en>Golden Hoof field benefit</en></text>
+    <text name="gh_settings_fieldBenefit_tooltip"><en>Controls how strongly grazing suppresses weeds and adds fertility. With Precision Farming active, fertility is added as organic nitrogen; otherwise the basegame fertiliser state is used. Crop grazing damage and animal intake are unchanged.</en></text>
+    <text name="gh_settings_fieldBenefit_normal"><en>Normal</en></text>
+    <text name="gh_settings_fieldBenefit_double"><en>Double</en></text>
+    <text name="gh_settings_fieldBenefit_quadruple"><en>Quadruple</en></text>
+    <text name="gh_hud_title"><en>Golden Hoof Grazing</en></text>
+    <text name="gh_hud_field"><en>Field</en></text>
+    <text name="gh_hud_animals"><en>Animals</en></text>
+    <text name="gh_hud_available_food"><en>Available food</en></text>
+    <text name="gh_hud_food_remaining"><en>Food remaining</en></text>
+    <text name="gh_hud_crop"><en>Grazing cover</en></text>
+    <text name="gh_hud_status"><en>Status</en></text>
+    <text name="gh_hud_status_grazing"><en>Grazing</en></text>
+    <text name="gh_hud_status_depleted"><en>Food depleted</en></text>
+    <text name="gh_hud_status_return"><en>Return animals</en></text>
+    <text name="gh_hud_crop_unknown"><en>Unknown</en></text>
+    <text name="gh_hud_sheep_single"><en>sheep</en></text>
+    <text name="gh_hud_sheep_plural"><en>sheep</en></text>
+    <text name="gh_hud_unit_litre"><en>l</en></text>
+</l10n>
+    <handToolSpecializations>
+        <specialization name="ghFencePost" className="GHFencePostTool" filename="scripts/GHFencePostTool.lua"/>
+    </handToolSpecializations>
+    <handToolTypes>
+        <type name="ghFencePost" parent="base"><specialization name="ghFencePost"/></type>
+    </handToolTypes>
+    <storeItems><storeItem xmlFilename="fencePostTool.xml"/></storeItems>
+</modDesc>

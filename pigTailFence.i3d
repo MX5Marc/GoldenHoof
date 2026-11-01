@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="pigTailFence.i3d" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="GIANTS Editor 64bit" version="10.0.13"/>
+  </Asset>
+
+  <Files>
+    <File fileId="4" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="6" filename="$data/shared/detailLibrary/flat_normal.png"/>
+    <File fileId="7" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_diffuse.png"/>
+    <File fileId="5" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_specular.png"/>
+    <File fileId="3" filename="textures/pole_VMask.dds"/>
+    <File fileId="1" filename="textures/pole_diffuse.dds"/>
+    <File fileId="2" filename="textures/pole_normal.dds"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="Pole_Mat_metalPaintedGray_mat" materialId="5" customShaderId="4">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="colorScale" value="0.285 0.285 0.285"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="pigTailFence.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="poles" nodeId="9">
+      <TransformGroup name="pole01" nodeId="10">
+        <Shape name="pole" translation="0 -0.158325 -0.02" rotation="-7.67619e-06 2.64484e-13 3.50319e-06" shapeId="1" clipDistance="100" nodeId="11" castsShadows="true" receiveShadows="true" materialIds="5">
+          <Shape name="pigTail" translation="-1.16415e-10 0.921504 0" rotation="-6.83019e-06 -0 0" shapeId="2" clipDistance="50" nodeId="12" castsShadows="true" receiveShadows="true" materialIds="5"/>
+          <TransformGroup name="wireAttachment" translation="0.0326773 1.39827 -0.0161281" rotation="7.67619e-06 2.04855e-13 -3.50319e-06" nodeId="16"/>
+        </Shape>
+      </TransformGroup>
+    </TransformGroup>
+  </Scene>
+
+  <UserAttributes>
+    <UserAttribute nodeId="9">
+      <Attribute name="originalNodeId" type="integer" value="16"/>
+    </UserAttribute>
+    <UserAttribute nodeId="10">
+      <Attribute name="originalNodeId" type="integer" value="17"/>
+    </UserAttribute>
+    <UserAttribute nodeId="11">
+      <Attribute name="originalNodeId" type="integer" value="19"/>
+    </UserAttribute>
+    <UserAttribute nodeId="12">
+      <Attribute name="originalNodeId" type="integer" value="20"/>
+    </UserAttribute>
+  </UserAttributes>
+
+</i3D>
