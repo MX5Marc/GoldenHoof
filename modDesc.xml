@@ -63,7 +63,7 @@
         <specialization name="ghFencePost" className="GHFencePostTool" filename="scripts/GHFencePostTool.lua"/>
     </handToolSpecializations>
     <handToolTypes>
-        <type name="ghFencePost" parent="base"><specialization name="ghFencePost"/></type>
+        <type name="ghFencePost" parent="base" filename="$dataS/scripts/handTools/HandTool.lua"><specialization name="ghFencePost"/></type>
     </handToolTypes>
     <storeItems><storeItem xmlFilename="fencePostTool.xml"/></storeItems>
 </modDesc>
