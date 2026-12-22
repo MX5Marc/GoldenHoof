@@ -6,21 +6,27 @@
         <en>Golden Hoof</en>
     </title>
     <description>
-        <en><![CDATA[Graze sheep and goats on your own fields. Take a livestock trailer into a suitable field and press R to unload. The flock uses the field boundary. Bring an empty trailer back when you are ready to move on.
+        <en><![CDATA[Mod for Farming Simulator  |  Derwen Modding Licence v1.0 (modDesc.xml)
+
+Graze sheep and goats on your own fields. Take a livestock trailer into a suitable field and press R to unload. The flock uses the field boundary. Bring an empty trailer back when you are ready to move on.
 
 Graze young winter wheat, barley or oats from September to January while the growth stage allows. Harvested maize provides less feed, but the stubble stays visible. On eligible cereals, the flock grazes weeds before trampling the crop. Only sheep can graze leafy oilseed radish. Divide the field into strips with the Golden Hoof Fence Post first.
 
 The field display shows forage and flock status. Milk and wool production stay at the husbandry.
 
 Electric fence model by Eire Agri Modding.]]></en>
-        <de><![CDATA[Lass Schafe und Ziegen auf deinen eigenen Feldern weiden. Fahre mit einem Viehanhänger auf ein geeignetes Feld und drücke R zum Abladen. Die Feldgrenze begrenzt die Weide. Hole die Herde später mit einem leeren Anhänger ab.
+        <de><![CDATA[Mod for Farming Simulator  |  Derwen Modding Licence v1.0 (modDesc.xml)
+
+Lass Schafe und Ziegen auf deinen eigenen Feldern weiden. Fahre mit einem Viehanhänger auf ein geeignetes Feld und drücke R zum Abladen. Die Feldgrenze begrenzt die Weide. Hole die Herde später mit einem leeren Anhänger ab.
 
 Junger Winterweizen, Gerste und Hafer können von September bis Januar beweidet werden, wenn die Wachstumsstufe passt. Auf abgeernteten Maisfeldern gibt es weniger Futter. Die Stoppeln bleiben sichtbar. Im Getreide fressen die Tiere zuerst Unkraut. Nur Schafe dürfen gut entwickelten Ölrettich beweiden. Teile das Feld vorher mit dem Golden Hoof Fence Post in Streifen.
 
 Die Feldanzeige zeigt Futtervorrat und Herdenstatus. Milch und Wolle werden weiterhin nur im Stall erzeugt.
 
 Modell des Elektrozauns von Eire Agri Modding.]]></de>
-        <fr><![CDATA[Faites pâturer vos moutons et vos chèvres dans vos champs. Entrez dans une parcelle adaptée avec une bétaillère et appuyez sur R pour décharger les animaux. Le troupeau reste dans les limites du champ. Revenez avec une bétaillère vide pour le récupérer.
+        <fr><![CDATA[Mod for Farming Simulator  |  Derwen Modding Licence v1.0 (modDesc.xml)
+
+Faites pâturer vos moutons et vos chèvres dans vos champs. Entrez dans une parcelle adaptée avec une bétaillère et appuyez sur R pour décharger les animaux. Le troupeau reste dans les limites du champ. Revenez avec une bétaillère vide pour le récupérer.
 
 De septembre à janvier, les jeunes cultures de blé, d’orge et d’avoine peuvent être pâturées si leur stade de croissance le permet. Le maïs récolté fournit moins de nourriture et les chaumes restent visibles. Dans les céréales, le troupeau mange les mauvaises herbes en premier. Seuls les moutons peuvent pâturer le radis oléagineux bien feuillu. Délimitez les bandes au préalable avec le Golden Hoof Fence Post.
 
@@ -85,4 +91,56 @@ Modèle de clôture électrique par Eire Agri Modding.]]></fr>
         <type name="ghFencePost" parent="base" filename="$dataS/scripts/handTools/HandTool.lua"><specialization name="ghFencePost"/></type>
     </handToolTypes>
     <storeItems><storeItem xmlFilename="fencePostTool.xml"/></storeItems>
+<!--
+Derwen Modding Licence v1.0
+Mod for Farming Simulator
+
+Copyright (c) Derwen Modding. All rights reserved except as set out below.
+
+Scope
+This licence covers only original material that Derwen Modding has the
+right to license in this mod and its accompanying documentation. It gives
+you a free, non-exclusive licence for the uses below.
+
+What you may do
+- Install and play the mod in Farming Simulator, keep backups and make
+  private edits for your own use.
+- Use the mod in multiplayer where supported, including putting a copy
+  on a server to run the game. Ask players to download their own copies
+  from an official source. This does not authorise a download mirror.
+- Share screenshots, streams, reviews and videos of your gameplay,
+  subject to the applicable GIANTS terms.
+- Link to the official download. A map may list the mod as a separate
+  dependency that players obtain themselves.
+
+What needs prior written permission from Derwen Modding
+- Sharing, distributing, re-uploading or mirroring the mod or its files,
+  even free of charge. This includes repacks, mod packs and server
+  download bundles.
+- Sharing or publishing edited versions, ports, translations, conversions
+  or derivatives. Permission for private edits does not cover sharing them.
+- Including any part of the mod in a map or another project, or extracting,
+  copying or reusing its scripts, code, models, textures, sounds, artwork,
+  configuration or documentation for that purpose.
+- Removing or obscuring credits, copyright notices or this licence.
+  Do not claim someone else's work as your own.
+
+Keep the mod free. Selling the mod, charging for access or otherwise
+exploiting it commercially requires prior written permission from Derwen
+Modding and all other necessary permissions, including those of GIANTS.
+
+Rights that remain in place
+This is an independent mod by Derwen Modding. GIANTS Software retains
+its rights in Farming Simulator. Other creators retain their rights in
+their contributions. Their separate licences, credits and permissions
+continue to apply. This licence does not limit any rights already granted
+to GIANTS, distribution platforms or others. It does not override GIANTS'
+terms, restrict independent work on similar ideas or limit rights and
+exceptions that applicable law does not allow us to exclude.
+
+For permission, contact Derwen Modding through an official mod page.
+Identify the mod, version, files and intended use. Credit alone does
+not replace permission.
+https://derwen-modding.itch.io/
+-->
 </modDesc>
