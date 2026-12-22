@@ -1,7 +1,7 @@
 DerwenFieldGrazing = DerwenFieldGrazing or {}
 
 DerwenFieldGrazing.MOD_NAME = "FS25_GoldenHoof"
-DerwenFieldGrazing.VERSION = "0.3.14.1"
+DerwenFieldGrazing.VERSION = "1.0.0.0"
 DerwenFieldGrazing.transferProviderId = "GoldenHoof.transfer"
 DerwenFieldGrazing.DEBUG = false
 DerwenFieldGrazing.GRAZE_INTERVAL_MS = 10000
@@ -751,7 +751,8 @@ end
 local function validateGrazingWindow(fruitName, growthState, fruitTypeIndex)
     local rule = getGrazingRuleForFruit(fruitName)
     if rule == nil then
-        return false, string.format("%s is not suitable for Golden Hoof grazing. Supported covers are winter wheat, barley and oats in their grazing window, plus harvested maize stubble and fenced leafy oilseed radish.", tostring(fruitName or "This crop"))
+        return false, string.format(("%s is not suitable for Golden Hoof grazing. Supported covers are winter wheat, barley and oats in their grazing window, plus "
+            .. "harvested maize stubble and fenced leafy oilseed radish."), tostring(fruitName or "This crop"))
     end
 
     if rule.mode == "brassica" then
@@ -764,7 +765,8 @@ local function validateGrazingWindow(fruitName, growthState, fruitTypeIndex)
             return true, nil
         end
 
-        return false, string.format("%s can only be grazed after harvest, while the maize is in its cut/stubble state. Current state is %s.", tostring(rule.label or fruitName), getGrowthStateName(fruitTypeIndex, growthState))
+        return false, string.format("%s can only be grazed after harvest, while the maize is in its cut/stubble state. Current state is %s.",
+            tostring(rule.label or fruitName), getGrowthStateName(fruitTypeIndex, growthState))
     end
 
     local period = getCurrentSeasonPeriod()
@@ -772,7 +774,8 @@ local function validateGrazingWindow(fruitName, growthState, fruitTypeIndex)
     -- September is period 7, not 9; preserve the intended Sep-Jan window.
     local month = period ~= nil and ((period + 1) % 12) + 1 or nil
     if month ~= nil and rule.months ~= nil and not rule.months[month] then
-        return false, string.format("%s should only be grazed from September through January before spring stem extension. Current calendar month is %s (season period %s).", tostring(rule.label or fruitName), tostring(month), tostring(period))
+        return false, string.format("%s should only be grazed from September through January before spring stem extension. Current calendar month is %s (season period %s).",
+            tostring(rule.label or fruitName), tostring(month), tostring(period))
     end
 
     if growthState ~= nil then
@@ -1186,7 +1189,8 @@ local function ghSyncPastureWelfareSession(session, applyCapacity)
         session.feedPercent = (session.remainingFeedLitres / math.max(1, allowedTotal)) * 100
         session.spwCapacityApplied = true
         local routeText = string.sub(tostring(session.spwIntegrationSource or ""), 1, 7) == "shared:" and "shared contract" or "direct fallback"
-        logInfo("Sheep Pasture Welfare forage capacity applied via %s: field=%s condition=%.0f%% factor=%.0f%% feed=%.0f/%.0fL", routeText, tostring(session.fieldId), (tonumber(session.spwCondition) or 0) * 100, factor * 100, session.remainingFeedLitres or 0, allowedTotal)
+        logInfo("Sheep Pasture Welfare forage capacity applied via %s: field=%s condition=%.0f%% factor=%.0f%% feed=%.0f/%.0fL", routeText,
+            tostring(session.fieldId), (tonumber(session.spwCondition) or 0) * 100, factor * 100, session.remainingFeedLitres or 0, allowedTotal)
     end
 
     return snapshot
@@ -1448,7 +1452,8 @@ local function applyPrecisionFarmingNitrogenAt(nitrogenMap, x, z, halfSize)
 
     changedArea = tonumber(changedArea) or 0
     totalArea = tonumber(totalArea) or 0
-    dbg("Precision Farming organic nitrogen update at %.1f %.1f changed=%s total=%s sprayType=%s", x or 0, z or 0, tostring(changedArea), tostring(totalArea), tostring(sprayTypeDesc.name or sprayTypeIndex))
+    dbg("Precision Farming organic nitrogen update at %.1f %.1f changed=%s total=%s sprayType=%s", x or 0, z or 0, tostring(changedArea),
+        tostring(totalArea), tostring(sprayTypeDesc.name or sprayTypeIndex))
     return changedArea > 0, changedArea, totalArea, nil
 end
 
@@ -1572,7 +1577,8 @@ local function applyGrazingFertilityBenefit(session)
         session.fertilityApplied = true
         session.fertilityMode = fertilityMode
         local rewardText = fertilityMode == "precisionFarming" and "Precision Farming organic nitrogen" or "basegame fertiliser"
-        logInfo("Sheep grazing has added %s on field %s. densityPatches=%d/%d changedPixels=%d benefit=%s totals: fertPatches=%d.", rewardText, tostring(session.fieldId), densityPatches, attempts, changedPixels, getBenefitSettingText(), session.fertilityPatches or 0)
+        logInfo("Sheep grazing has added %s on field %s. densityPatches=%d/%d changedPixels=%d benefit=%s totals: fertPatches=%d.", rewardText,
+            tostring(session.fieldId), densityPatches, attempts, changedPixels, getBenefitSettingText(), session.fertilityPatches or 0)
         if session.fertilityMessageShown ~= true then
             session.fertilityMessageShown = true
             showInfoMessage(string.format("Golden Hoof: sheep grazing has improved field fertility on field %s.", tostring(session.fieldId)))
@@ -2128,16 +2134,23 @@ local function logClusterVisualDiagnostics(session)
         return
     end
 
-    logInfo("Visual continuity diagnostic: %d stored cluster(s), sheep=%d. Field visuals now prefer native GIANTS AnimalClusterHusbandry visuals where available, with manual animated visual fallback.", #session.storedClusters, session.sheepCount or 0)
+    logInfo(("Visual continuity diagnostic: %d stored cluster(s), sheep=%d. Field visuals now prefer native GIANTS AnimalClusterHusbandry visuals "
+        .. "where available, with manual animated visual fallback."), #session.storedClusters, session.sheepCount or 0)
 
     for i, cluster in ipairs(session.storedClusters) do
         local visualData = getClusterVisualData(cluster)
         if visualData ~= nil then
             local tile = visualData.textureTile
             if tile ~= nil then
-                logInfo("Visual continuity cluster %d: id=%s subType=%s(%s) age=%s animals=%s visualIndex=%s model=%s posed=%s textures=%s tile=%s,%s atlas=%.3f %.3f %.3f %.3f", i, tostring(visualData.clusterId), tostring(visualData.subTypeName), tostring(visualData.subTypeIndex), tostring(visualData.age), tostring(visualData.numAnimals), tostring(visualData.visualAnimalIndex), tostring(visualData.filename), tostring(visualData.filenamePosed), tostring(visualData.variationCount), tostring(tile.tileU), tostring(tile.tileV), tile.x or 1, tile.y or 1, tile.z or 0, tile.w or 0)
+                logInfo("Visual continuity cluster %d: id=%s subType=%s(%s) age=%s animals=%s visualIndex=%s model=%s posed=%s textures=%s tile=%s,%s atlas=%.3f %.3f %.3f %.3f",
+                    i, tostring(visualData.clusterId), tostring(visualData.subTypeName), tostring(visualData.subTypeIndex), tostring(visualData.age),
+                    tostring(visualData.numAnimals), tostring(visualData.visualAnimalIndex), tostring(visualData.filename), tostring(visualData.filenamePosed),
+                    tostring(visualData.variationCount), tostring(tile.tileU), tostring(tile.tileV), tile.x or 1, tile.y or 1, tile.z or 0, tile.w or 0)
             else
-                logInfo("Visual continuity cluster %d: id=%s subType=%s(%s) age=%s animals=%s visualIndex=%s model=%s posed=%s textures=%s", i, tostring(visualData.clusterId), tostring(visualData.subTypeName), tostring(visualData.subTypeIndex), tostring(visualData.age), tostring(visualData.numAnimals), tostring(visualData.visualAnimalIndex), tostring(visualData.filename), tostring(visualData.filenamePosed), tostring(visualData.variationCount))
+                logInfo("Visual continuity cluster %d: id=%s subType=%s(%s) age=%s animals=%s visualIndex=%s model=%s posed=%s textures=%s", i,
+                    tostring(visualData.clusterId), tostring(visualData.subTypeName), tostring(visualData.subTypeIndex), tostring(visualData.age),
+                    tostring(visualData.numAnimals), tostring(visualData.visualAnimalIndex), tostring(visualData.filename), tostring(visualData.filenamePosed),
+                    tostring(visualData.variationCount))
             end
         else
             logInfo("Visual continuity cluster %d: %s visualData=unavailable", i, getClusterDebugText ~= nil and getClusterDebugText(cluster) or tostring(cluster))
@@ -2224,9 +2237,11 @@ local function collectAnimationClipCandidates(animationXmlFilename)
 
                 if stateId == "walk" or animId == "walk" or string.find(stateId, "walk") ~= nil or string.find(animId, "walk") ~= nil then
                     target = found.walk
-                elseif stateId == "graze" or animId == "graze" or string.find(stateId, "graze") ~= nil or string.find(animId, "graze") ~= nil or string.find(stateId, "eat") ~= nil or string.find(animId, "eat") ~= nil or string.find(stateId, "chew") ~= nil or string.find(animId, "chew") ~= nil then
+                elseif stateId == "graze" or animId == "graze" or string.find(stateId, "graze") ~= nil or string.find(animId,
+                    "graze") ~= nil or string.find(stateId, "eat") ~= nil or string.find(animId, "eat") ~= nil or string.find(stateId, "chew") ~= nil or string.find(animId, "chew") ~= nil then
                     target = found.graze
-                elseif stateId == "idle" or animId == "idle" or string.find(stateId, "idle") ~= nil or string.find(animId, "idle") ~= nil or string.find(stateId, "rest") ~= nil or string.find(animId, "rest") ~= nil then
+                elseif stateId == "idle" or animId == "idle" or string.find(stateId, "idle") ~= nil or string.find(animId, "idle") ~= nil or string.find(stateId,
+                    "rest") ~= nil or string.find(animId, "rest") ~= nil then
                     target = found.idle
                 end
 
@@ -2347,7 +2362,8 @@ local function tryAttachAnimalAnimation(node, visualInfo)
     tuneAnimationClipCandidatesForVisual(visualInfo)
 
     if DerwenFieldGrazing.visualAnimationDebug then
-        logInfo("Attached sheep animation source=%s animation=%s locomotionAnimation=%s useSkeleton=%s", tostring(visualInfo.source), tostring(visualInfo.animationFilename), tostring(visualInfo.animationXmlFilename), tostring(useSkeleton))
+        logInfo("Attached sheep animation source=%s animation=%s locomotionAnimation=%s useSkeleton=%s", tostring(visualInfo.source),
+            tostring(visualInfo.animationFilename), tostring(visualInfo.animationXmlFilename), tostring(useSkeleton))
     end
 
     return true
@@ -2645,7 +2661,10 @@ local function tryLoadVisualFromAnimalType(animalType, cluster)
         applyVisualTextureTile(node, visualInfo)
         tryAttachAnimalAnimation(node, visualInfo)
         if visualInfo.textureTile ~= nil then
-            logInfo("Selected sheep visual animal index %s from config: %s texture=%d/%d tile=%d,%d atlas=%.3f %.3f %.3f %.3f breed=%s", tostring(selectedIndex), tostring(fullFilename), (visualInfo.textureTile.textureIndex or 0) + 1, visualInfo.textureTile.textureCount or 1, visualInfo.textureTile.tileU or 0, visualInfo.textureTile.tileV or 0, visualInfo.textureTile.x or 1, visualInfo.textureTile.y or 1, visualInfo.textureTile.z or 0, visualInfo.textureTile.w or 0, tostring(visualInfo.textureTile.breed or "default"))
+            logInfo("Selected sheep visual animal index %s from config: %s texture=%d/%d tile=%d,%d atlas=%.3f %.3f %.3f %.3f breed=%s",
+                tostring(selectedIndex), tostring(fullFilename), (visualInfo.textureTile.textureIndex or 0) + 1, visualInfo.textureTile.textureCount or 1,
+                visualInfo.textureTile.tileU or 0, visualInfo.textureTile.tileV or 0, visualInfo.textureTile.x or 1, visualInfo.textureTile.y or 1,
+                visualInfo.textureTile.z or 0, visualInfo.textureTile.w or 0, tostring(visualInfo.textureTile.breed or "default"))
         else
             dbg("Selected sheep visual animal index %s from config: %s", tostring(selectedIndex), tostring(fullFilename))
         end
@@ -2799,7 +2818,10 @@ local function tryLoadBasegameAnimatedSheepTemplate()
     applyVisualTextureTile(modelI3D, visualInfo)
 
     if cloned then
-        logInfo("Loaded basegame animated sheep visual template: %s animation=%s visualIndex=%s useSkeleton=%s clips idle=%d graze=%d walk=%d", tostring(modelFilename), tostring(animationFilename), tostring(selectedIndex), tostring(useSkeleton), visualInfo.clipCandidates ~= nil and #visualInfo.clipCandidates.idle or 0, visualInfo.clipCandidates ~= nil and #visualInfo.clipCandidates.graze or 0, visualInfo.clipCandidates ~= nil and #visualInfo.clipCandidates.walk or 0)
+        logInfo("Loaded basegame animated sheep visual template: %s animation=%s visualIndex=%s useSkeleton=%s clips idle=%d graze=%d walk=%d",
+            tostring(modelFilename), tostring(animationFilename), tostring(selectedIndex), tostring(useSkeleton), visualInfo.clipCandidates ~= nil
+            and #visualInfo.clipCandidates.idle or 0, visualInfo.clipCandidates ~= nil and #visualInfo.clipCandidates.graze or 0,
+            visualInfo.clipCandidates ~= nil and #visualInfo.clipCandidates.walk or 0)
     else
         logWarning("Loaded basegame sheep visual template, but could not clone animation set from %s", tostring(animationFilename))
     end
@@ -3040,7 +3062,8 @@ local function getClusterVisualTemplate(visualData)
 
     DerwenFieldGrazing.visualTemplateCache[source] = { node = node, info = shallowCopy(info) }
 
-    logInfo("Loaded cluster visual template: %s visualIndex=%s subType=%s age=%s animated=%s", tostring(source), tostring(visualData.visualAnimalIndex), tostring(visualData.subTypeName), tostring(visualData.age), tostring(info.animationReady == true))
+    logInfo("Loaded cluster visual template: %s visualIndex=%s subType=%s age=%s animated=%s", tostring(source), tostring(visualData.visualAnimalIndex),
+        tostring(visualData.subTypeName), tostring(visualData.age), tostring(info.animationReady == true))
     return node, shallowCopy(info), info.animationReady == true
 end
 
@@ -3250,7 +3273,8 @@ local function buildNativeFieldContour(session)
         end
     end
 
-    logInfo("Native GIANTS field nav contour built: field=%s samples=%d vertices=%d centre=%.1f,%.1f radius=%.1f", tostring(session.fieldId), sampleCount, math.floor(#contour / 3), centreX, centreZ, radius)
+    logInfo("Native GIANTS field nav contour built: field=%s samples=%d vertices=%d centre=%.1f,%.1f radius=%.1f", tostring(session.fieldId),
+        sampleCount, math.floor(#contour / 3), centreX, centreZ, radius)
     return contour
 end
 
@@ -3350,7 +3374,8 @@ local function createNativeFieldHusbandries(session)
             local agentRadius = attrs.radius or 0.1
             local agentClimb = attrs.maxClimbMeters or 0.9
             local agentSlope = attrs.maxSlope or 0.7853981633974483
-            local okBuild, buildResult = pcall(buildNavMeshFromContour, navMesh, contour, terrainNode, getNativeNavBuildMask(), 0.25, 0.2, agentHeight, agentRadius, agentClimb, agentSlope, 25, 25, 50, 1)
+            local okBuild, buildResult = pcall(buildNavMeshFromContour, navMesh, contour, terrainNode, getNativeNavBuildMask(), 0.25, 0.2,
+                agentHeight, agentRadius, agentClimb, agentSlope, 25, 25, 50, 1)
             local surfaceArea = 0
             if okBuild and buildResult then
                 local okArea, area = pcall(getNavMeshSurfaceArea, navMesh)
@@ -3386,9 +3411,12 @@ local function createNativeFieldHusbandries(session)
                     createdGroups = createdGroups + 1
                     totalVisuals = totalVisuals + maxVisualAnimals
                     if logicalAnimalCount > maxVisualAnimals then
-                        logInfo("Native GIANTS visual husbandry created: field=%s type=%s clusters=%d animals=%d visuals=%d navArea=%.1f. Visual count capped to avoid GIANTS husbandry limit.", tostring(session.fieldId), tostring(group.animalTypeName), #group.clusters, logicalAnimalCount, maxVisualAnimals, surfaceArea)
+                        logInfo(("Native GIANTS visual husbandry created: field=%s type=%s clusters=%d animals=%d visuals=%d navArea=%.1f. Visual "
+                            .. "count capped to avoid GIANTS husbandry limit."), tostring(session.fieldId), tostring(group.animalTypeName),
+                            #group.clusters, logicalAnimalCount, maxVisualAnimals, surfaceArea)
                     else
-                        logInfo("Native GIANTS visual husbandry created: field=%s type=%s clusters=%d animals=%d visuals=%d navArea=%.1f", tostring(session.fieldId), tostring(group.animalTypeName), #group.clusters, logicalAnimalCount, maxVisualAnimals, surfaceArea)
+                        logInfo("Native GIANTS visual husbandry created: field=%s type=%s clusters=%d animals=%d visuals=%d navArea=%.1f",
+                            tostring(session.fieldId), tostring(group.animalTypeName), #group.clusters, logicalAnimalCount, maxVisualAnimals, surfaceArea)
                     end
                 else
                     logWarning("Native GIANTS visual husbandry failed for type=%s; falling back to manual visuals for this session.", tostring(group.animalTypeName))
@@ -3410,7 +3438,8 @@ local function createNativeFieldHusbandries(session)
         session.visualSheepNodes = {}
         session.visualSheep = {}
         session.visualSheepCount = totalVisuals
-        logInfo("Native GIANTS field visuals active: field=%s groups=%d visibleAnimals=%d logicalAnimals=%d. Manual cloned visual movement disabled for this session.", tostring(session.fieldId), createdGroups, totalVisuals, session.sheepCount or totalVisuals)
+        logInfo("Native GIANTS field visuals active: field=%s groups=%d visibleAnimals=%d logicalAnimals=%d. Manual cloned visual movement disabled for this session.",
+            tostring(session.fieldId), createdGroups, totalVisuals, session.sheepCount or totalVisuals)
         return true
     end
 
@@ -3449,7 +3478,8 @@ local function updateNativeFieldHusbandries(session, dtMs)
 
                     if actualVisuals > 0 then
                         record.visualValidationComplete = true
-                        dbg("Validated native RLRM visuals: field=%s type=%s actual=%d expected=%d", tostring(session.fieldId), tostring(record.animalTypeName), actualVisuals, tonumber(record.visualAnimalCount) or 0)
+                        dbg("Validated native RLRM visuals: field=%s type=%s actual=%d expected=%d", tostring(session.fieldId), tostring(record.animalTypeName),
+                            actualVisuals, tonumber(record.visualAnimalCount) or 0)
                     elseif (tonumber(record.visualAnimalCount) or 0) > 0 then
                         requestManualFallback = true
                     end
@@ -3629,14 +3659,16 @@ local function spawnVisualSheep(session, cluster)
 
     if not forceManualVisuals and createNativeFieldHusbandries(session) then
         if useRLRMVisualFallback then
-            logInfo("RLRM-compatible animal session detected on field %s; using RLRM native visual wrapper so ear tags and animal identity can be preserved where RLRM exposes them.", tostring(session.fieldId))
+            logInfo("RLRM-compatible animal session detected on field %s; using RLRM native visual wrapper so ear tags and animal identity can be preserved where RLRM exposes them.",
+                tostring(session.fieldId))
         end
         return true
     elseif useRLRMVisualFallback then
         if forceManualVisuals then
             logInfo("RLRM native visual wrapper reuse is unavailable for this session; using Golden Hoof model-aware fallback visuals while preserving the real RLRM animal data.")
         else
-            logInfo("RLRM-compatible animal session detected on field %s; RLRM native visual wrapper was not available, using Golden Hoof fallback field visuals while preserving the real RLRM animal data.", tostring(session.fieldId))
+            logInfo(("RLRM-compatible animal session detected on field %s; RLRM native visual wrapper was not available, using Golden Hoof "
+                .. "fallback field visuals while preserving the real RLRM animal data."), tostring(session.fieldId))
         end
     end
 
@@ -3967,7 +3999,8 @@ local function updateGrazingAnimalHealth(session, foodFactor, elapsedHours)
     session.lastNutritionFoodFactor = averageFoodFactor
     session.healthUpdateCount = (tonumber(session.healthUpdateCount) or 0) + updateCount
 
-    dbg("Animal nutrition field=%s hours=%d foodFactor=%.3f clusterUpdates=%d failed=%d pending=%.3fh", tostring(session.fieldId), updateCount, averageFoodFactor, successfulUpdates, failedUpdates, session.healthPendingHours or 0)
+    dbg("Animal nutrition field=%s hours=%d foodFactor=%.3f clusterUpdates=%d failed=%d pending=%.3fh", tostring(session.fieldId), updateCount,
+        averageFoodFactor, successfulUpdates, failedUpdates, session.healthPendingHours or 0)
     return successfulUpdates, failedUpdates
 end
 
@@ -4126,7 +4159,8 @@ function DerwenFieldGrazing:returnSessionToSourceTrailer(session, reason)
 
     local trailer = session.sourceTrailer
     if trailer == nil or trailer.addCluster == nil then
-        logWarning("Save-safety could not return field %s sheep: source trailer is missing or cannot accept clusters. Do not reload this save until sheep have been recovered.", tostring(session.fieldId))
+        logWarning("Save-safety could not return field %s sheep: source trailer is missing or cannot accept clusters. Do not reload this save until sheep have been recovered.",
+            tostring(session.fieldId))
         return false, 0, "Source trailer missing"
     end
 
@@ -4134,7 +4168,8 @@ function DerwenFieldGrazing:returnSessionToSourceTrailer(session, reason)
     ghEndPastureWelfareSession(session)
     deleteVisualSheep(session)
     for i, cluster in ipairs(session.storedClusters) do
-        logInfo("Save-safety returning cluster %d from field %s to source trailer '%s': %s", i, tostring(session.fieldId), tostring(session.sourceTrailerName or trailer.getName ~= nil and trailer:getName() or trailer.xmlFilename), getClusterDebugText(cluster))
+        logInfo("Save-safety returning cluster %d from field %s to source trailer '%s': %s", i, tostring(session.fieldId),
+            tostring(session.sourceTrailerName or trailer.getName ~= nil and trailer:getName() or trailer.xmlFilename), getClusterDebugText(cluster))
         trailer:addCluster(cluster)
     end
 
@@ -4314,7 +4349,8 @@ local function loadClusterFromXML(xmlFile, key)
 
     local subTypeName = xmlGetValueSafe(xmlFile, key .. "#subType", "")
     local subTypeIndex = xmlGetValueSafe(xmlFile, key .. "#subTypeIndex", 0)
-    if (subTypeIndex == nil or subTypeIndex == 0) and subTypeName ~= nil and subTypeName ~= "" and g_currentMission ~= nil and g_currentMission.animalSystem ~= nil and g_currentMission.animalSystem.getSubTypeIndexByName ~= nil then
+    if (subTypeIndex == nil or subTypeIndex == 0) and subTypeName ~= nil and subTypeName ~= "" and g_currentMission ~= nil and g_currentMission.animalSystem ~= nil
+        and g_currentMission.animalSystem.getSubTypeIndexByName ~= nil then
         local ok, result = pcall(g_currentMission.animalSystem.getSubTypeIndexByName, g_currentMission.animalSystem, subTypeName)
         if ok and result ~= nil then
             subTypeIndex = result
@@ -4539,7 +4575,8 @@ function DerwenFieldGrazing:loadFromXMLFile(xmlFile, key)
             session.clusterCount = #session.storedClusters
             session.containsRLRMAnimals = sessionContainsRLRMAnimals(session)
             self.sessions[fieldId] = session
-            logInfo("Golden Hoof restored field %s with %d sheep from save. Use a compatible livestock trailer in this field to reload them when ready.", tostring(fieldId), tonumber(session.sheepCount) or 0)
+            logInfo("Golden Hoof restored field %s with %d sheep from save. Use a compatible livestock trailer in this field to reload them when ready.",
+                tostring(fieldId), tonumber(session.sheepCount) or 0)
             showInfoMessage(string.format("Golden Hoof: restored %d sheep grazing field %s from the saved game.", tonumber(session.sheepCount) or 0, tostring(fieldId)))
         end
     end
@@ -4716,7 +4753,8 @@ function DerwenFieldGrazing:loadMap(name)
     installGoldenHoofSettingsHooks()
     updateGoldenHoofSettingsMenuState()
 
-    logInfo("Loaded v%s multiplayer-authoritative build with grazing nutrition, Pasture Welfare integration, info HUD and Precision Farming nitrogen support. Benefit=%s. Commands: drFGStatus, drFGWhyNot, drFGTrailerScan, drFGUnloadTrailer, drFGLoadTrailer", self.VERSION, getBenefitSettingText())
+    logInfo(("Loaded v%s multiplayer-authoritative build with grazing nutrition, Pasture Welfare integration, info HUD and Precision Farming "
+        .. "nitrogen support. Benefit=%s. Commands: drFGStatus, drFGWhyNot, drFGTrailerScan, drFGUnloadTrailer, drFGLoadTrailer"), self.VERSION, getBenefitSettingText())
     if g_server ~= nil then
         if getGoldenHoofPersistenceFilename() ~= nil then
             self:loadPersistentSessions("loadMap")
@@ -4885,7 +4923,8 @@ function DerwenFieldGrazing:update(dt)
             session.nativeVisualFallbackRequested = false
             session.forceManualVisualFallback = true
             DerwenFieldGrazing.forceManualRLRMVisuals = true
-            logWarning("RLRM native husbandry created no live animal visuals on field %s. Switching to Golden Hoof model-aware fallback visuals for this and later deployments in the current game session.", tostring(session.fieldId))
+            logWarning(("RLRM native husbandry created no live animal visuals on field %s. Switching to Golden Hoof model-aware fallback visuals for "
+                .. "this and later deployments in the current game session."), tostring(session.fieldId))
             spawnVisualSheep(session, session.storedClusters ~= nil and session.storedClusters[1] or nil)
         end
 
@@ -4904,7 +4943,8 @@ function DerwenFieldGrazing:update(dt)
     if self.statusTimer >= self.STATUS_INTERVAL_MS then
         self.statusTimer = 0
         for _, session in pairs(self.sessions) do
-            dbg("Field %s: sheep=%d feed=%s remaining=%.1fL damagedPatches=%d", tostring(session.fieldId), session.sheepCount or 0, formatPct(session.feedPercent or 0), session.remainingFeedLitres or 0, session.damagePatches or 0)
+            dbg("Field %s: sheep=%d feed=%s remaining=%.1fL damagedPatches=%d", tostring(session.fieldId), session.sheepCount or 0,
+                formatPct(session.feedPercent or 0), session.remainingFeedLitres or 0, session.damagePatches or 0)
         end
     end
 end
@@ -4938,7 +4978,7 @@ function DerwenFieldGrazing:createSession(field, x, z, sheepCount, spawnVisuals,
     if compartment ~= false then
         areaHa = DerwenGrazingBoundary.area(compartment) / 10000
         local x1,z1,x2,z2 = DerwenGrazingBoundary.bounds(compartment)
-        if math.floor((x2-x1)/4)*math.floor((z2-z1)/4)>100000 then return false, "Compartment exceeds POC forage scan limit; choose a smaller field." end
+        if math.floor((x2-x1)/4)*math.floor((z2-z1)/4)>100000 then return false, "This grazing area is too large to scan. Choose a smaller field." end
     end
     sheepCount = math.max(1, math.floor(sheepCount or self.DEFAULT_SHEEP_COUNT))
 
@@ -4991,7 +5031,9 @@ function DerwenFieldGrazing:createSession(field, x, z, sheepCount, spawnVisuals,
 
     self.sessions[fieldId] = session
 
-    logInfo("Started grazing: field=%s area=%.2fha crop=%s(%s) growth=%s mode=%s sheep=%d density=%.1f/ha feedPerHa=%.1fL totalFeed=%.1fL dailyNeed=%.1fL searchRadius=%.1fm", tostring(fieldId), areaHa, tostring(fruitName), tostring(fruitTypeIndex), tostring(growthState), tostring(rule ~= nil and rule.mode or "unknown"), sheepCount, sheepCount / math.max(0.1, areaHa), feedLitresPerHa, totalFeed, sheepCount * self.SHEEP_DAILY_INTAKE_L, searchRadius)
+    logInfo("Started grazing: field=%s area=%.2fha crop=%s(%s) growth=%s mode=%s sheep=%d density=%.1f/ha feedPerHa=%.1fL totalFeed=%.1fL dailyNeed=%.1fL searchRadius=%.1fm",
+        tostring(fieldId), areaHa, tostring(fruitName), tostring(fruitTypeIndex), tostring(growthState), tostring(rule ~= nil and rule.mode or "unknown"),
+        sheepCount, sheepCount / math.max(0.1, areaHa), feedLitresPerHa, totalFeed, sheepCount * self.SHEEP_DAILY_INTAKE_L, searchRadius)
     if spawnVisuals ~= false and g_client ~= nil then
         spawnVisualSheep(session, nil)
     end
@@ -5124,7 +5166,9 @@ function DerwenFieldGrazing:processGrazingTick(session, intervalMs)
 
     refreshVisualSheepTargets(session)
 
-    dbg("Graze tick field=%s gameHours=%.3f consumed=%.3fL today=%.1f/%.1fL feed=%s patches=%d totalPatches=%d weeded=%d benefit=%s/%s setting=%s", tostring(session.fieldId), hours, consumed, session.dailyIntakeUsedLitres or 0, dailyCap or 0, formatPct(session.feedPercent), damagedThisTick, session.damagePatches, weededThisTick, tostring(session.grazingBenefitProgress or 0), tostring(self.FERTILITY_PATCH_REQUIREMENT), getBenefitSettingText())
+    dbg("Graze tick field=%s gameHours=%.3f consumed=%.3fL today=%.1f/%.1fL feed=%s patches=%d totalPatches=%d weeded=%d benefit=%s/%s setting=%s",
+        tostring(session.fieldId), hours, consumed, session.dailyIntakeUsedLitres or 0, dailyCap or 0, formatPct(session.feedPercent), damagedThisTick,
+        session.damagePatches, weededThisTick, tostring(session.grazingBenefitProgress or 0), tostring(self.FERTILITY_PATCH_REQUIREMENT), getBenefitSettingText())
     if session.remainingFeedLitres <= 0 and session.feedExhaustedMessageShown ~= true then
         session.feedExhaustedMessageShown = true
         logInfo("Field %s grazing feed is exhausted. Load the sheep back into a compatible trailer when ready.", tostring(session.fieldId))
@@ -5198,9 +5242,13 @@ function DerwenFieldGrazing:consoleCommandVisualInfo()
         return "No visual metadata"
     end
 
-    logInfo("Visual info: source=%s animalConfig=%s visualIndex=%s animationReady=%s animation=%s locomotion=%s animationXml=%s skeleton=%s mesh=%s shader=%s", tostring(info.source), tostring(info.animalConfig), tostring(info.visualAnimalIndex), tostring(info.animationReady == true), tostring(info.animationFilename), tostring(info.locomotionFilename), tostring(info.animationXmlFilename), tostring(info.skeletonIndex), tostring(info.meshIndex), tostring(info.shaderIndex))
+    logInfo("Visual info: source=%s animalConfig=%s visualIndex=%s animationReady=%s animation=%s locomotion=%s animationXml=%s skeleton=%s mesh=%s shader=%s",
+        tostring(info.source), tostring(info.animalConfig), tostring(info.visualAnimalIndex), tostring(info.animationReady == true),
+        tostring(info.animationFilename), tostring(info.locomotionFilename), tostring(info.animationXmlFilename), tostring(info.skeletonIndex),
+        tostring(info.meshIndex), tostring(info.shaderIndex))
     if info.clipCandidates ~= nil then
-        logInfo("Visual animation clips: idle=%d graze=%d walk=%d", info.clipCandidates.idle ~= nil and #info.clipCandidates.idle or 0, info.clipCandidates.graze ~= nil and #info.clipCandidates.graze or 0, info.clipCandidates.walk ~= nil and #info.clipCandidates.walk or 0)
+        logInfo("Visual animation clips: idle=%d graze=%d walk=%d", info.clipCandidates.idle ~= nil and #info.clipCandidates.idle or 0,
+            info.clipCandidates.graze ~= nil and #info.clipCandidates.graze or 0, info.clipCandidates.walk ~= nil and #info.clipCandidates.walk or 0)
     end
 
     local activeAnimations = 0
@@ -5273,7 +5321,12 @@ function DerwenFieldGrazing:consoleCommandStatus()
         end
 
         local fertilityModeText = getPrecisionFarmingNitrogenMap() ~= nil and "PF-organic-N" or "basegame"
-        logInfo("Field=%s area=%.2fha crop=%s growth=%s sheep=%d feed=%s remaining=%.1fL intakeToday=%.1f/%.1fL nutrition=%.0f%% healthHours=%d patches=%d weeded=%d fertility=%s mode=%s fertPatches=%d visuals=%d spread=%.1fm window=%s", tostring(session.fieldId), session.areaHa or 0, tostring(currentFruitName), tostring(currentGrowthState), session.sheepCount or 0, formatPct(session.feedPercent or 0), session.remainingFeedLitres or 0, session.dailyIntakeUsedLitres or 0, dailyCap, (tonumber(session.lastNutritionFoodFactor) or 1) * 100, tonumber(session.healthUpdateCount) or 0, session.damagePatches or 0, session.weedPatches or 0, fertilityText, fertilityModeText, session.fertilityPatches or 0, session.visualSheepCount or 0, getSessionSearchRadius(session), tostring(windowText))
+        logInfo(("Field=%s area=%.2fha crop=%s growth=%s sheep=%d feed=%s remaining=%.1fL intakeToday=%.1f/%.1fL nutrition=%.0f%% healthHours=%d "
+            .. "patches=%d weeded=%d fertility=%s mode=%s fertPatches=%d visuals=%d spread=%.1fm window=%s"), tostring(session.fieldId),
+            session.areaHa or 0, tostring(currentFruitName), tostring(currentGrowthState), session.sheepCount or 0, formatPct(session.feedPercent or 0),
+            session.remainingFeedLitres or 0, session.dailyIntakeUsedLitres or 0, dailyCap, (tonumber(session.lastNutritionFoodFactor) or 1) * 100,
+            tonumber(session.healthUpdateCount) or 0, session.damagePatches or 0, session.weedPatches or 0, fertilityText, fertilityModeText,
+            session.fertilityPatches or 0, session.visualSheepCount or 0, getSessionSearchRadius(session), tostring(windowText))
         if windowReason ~= nil then
             logInfo("Field %s note: %s Load-back remains available with a compatible livestock trailer.", tostring(session.fieldId), tostring(windowReason))
         end
@@ -6327,7 +6380,7 @@ function DerwenFieldGrazing:performServerUnload(trailer, farmId)
 
     local compartment, boundaryReason = GoldenHoofStripGrazing.resolve(fieldId, x, z, fruitName, farmId)
     if compartment == nil then return false, boundaryReason end
-    if not GoldenHoofStripGrazing.checkAnimals(clusters, fruitName) then return false, "Oilseed radish POC accepts sheep only." end
+    if not GoldenHoofStripGrazing.checkAnimals(clusters, fruitName) then return false, "Only sheep can graze oilseed radish." end
 
     local animalCount = getAnimalCountFromClusters(clusters)
     if animalCount <= 0 then
@@ -6412,7 +6465,8 @@ function DerwenFieldGrazing:performServerUnload(trailer, farmId)
     end
     self:broadcastSessionStart(session)
     local totalAnimals = tonumber(session.sheepCount) or animalCount
-    logInfo("Server-authoritative unload complete: trailer='%s' field=%s addedAnimals=%d addedClusters=%d totalAnimals=%d totalClusters=%d", tostring(session.sourceTrailerName), tostring(fieldId), animalCount, #transferClusters, totalAnimals, #session.storedClusters)
+    logInfo("Server-authoritative unload complete: trailer='%s' field=%s addedAnimals=%d addedClusters=%d totalAnimals=%d totalClusters=%d",
+        tostring(session.sourceTrailerName), tostring(fieldId), animalCount, #transferClusters, totalAnimals, #session.storedClusters)
     if created then
         return true, string.format("%d sheep are now grazing field %s", totalAnimals, tostring(fieldId))
     end
@@ -6534,7 +6588,8 @@ function DerwenFieldGrazing:performServerLoad(trailer, farmId)
         deleteVisualSheep(session)
         self.sessions[fieldId] = nil
         self:broadcastSessionStop(fieldId, trailer)
-        logInfo("Server-authoritative reload complete: field=%s loadedAnimals=%d remainingAnimals=0 clusters=%d trailer='%s'", tostring(fieldId), selectedAnimals, #transferClusters, tostring(trailer.getName ~= nil and trailer:getName() or trailer.xmlFilename))
+        logInfo("Server-authoritative reload complete: field=%s loadedAnimals=%d remainingAnimals=0 clusters=%d trailer='%s'", tostring(fieldId),
+            selectedAnimals, #transferClusters, tostring(trailer.getName ~= nil and trailer:getName() or trailer.xmlFilename))
         return true, string.format("%d sheep loaded back from field %s", selectedAnimals, tostring(fieldId))
     end
 
@@ -6542,7 +6597,8 @@ function DerwenFieldGrazing:performServerLoad(trailer, farmId)
     ghSyncPastureWelfareSession(session, true)
     if g_client ~= nil then spawnVisualSheep(session, session.storedClusters[1]) end
     self:broadcastSessionStart(session)
-    logInfo("Server-authoritative partial reload complete: field=%s loadedAnimals=%d remainingAnimals=%d remainingClusters=%d trailer='%s'", tostring(fieldId), selectedAnimals, session.sheepCount, #session.storedClusters, tostring(trailer.getName ~= nil and trailer:getName() or trailer.xmlFilename))
+    logInfo("Server-authoritative partial reload complete: field=%s loadedAnimals=%d remainingAnimals=%d remainingClusters=%d trailer='%s'",
+        tostring(fieldId), selectedAnimals, session.sheepCount, #session.storedClusters, tostring(trailer.getName ~= nil and trailer:getName() or trailer.xmlFilename))
     return true, string.format("%d sheep loaded from field %s; %d remain grazing", selectedAnimals, tostring(fieldId), session.sheepCount)
 end
 
@@ -6580,11 +6636,13 @@ function DerwenFieldGrazing:consoleCommandWhyNot()
     local period = getCurrentSeasonPeriod()
     local session = self.sessions[fieldId]
 
-    logInfo("Golden Hoof check: source=%s field=%s owned=%s ownerFarmId=%s currentFarmId=%s crop=%s(%s) growth=%s period=%s", tostring(source), tostring(fieldId), tostring(owned), tostring(ownerFarmId), tostring(currentFarmId), tostring(fruitName), tostring(fruitTypeIndex), tostring(growthState), tostring(period))
+    logInfo("Golden Hoof check: source=%s field=%s owned=%s ownerFarmId=%s currentFarmId=%s crop=%s(%s) growth=%s period=%s", tostring(source),
+        tostring(fieldId), tostring(owned), tostring(ownerFarmId), tostring(currentFarmId), tostring(fruitName), tostring(fruitTypeIndex), tostring(growthState), tostring(period))
 
     local clusters = trailer ~= nil and getClustersFromTrailer(trailer) or nil
     local trailerCount = getAnimalCountFromClusters(clusters)
-    logInfo("Golden Hoof check: trailerAnimals=%d growthName=%s temporaryFence=%s", trailerCount, tostring(getGrowthStateName(fruitTypeIndex,growthState)), tostring(GoldenHoofStripGrazing.boundaries[fieldId]~=nil))
+    logInfo("Golden Hoof check: trailerAnimals=%d growthName=%s temporaryFence=%s", trailerCount, tostring(getGrowthStateName(fruitTypeIndex,
+        growthState)), tostring(GoldenHoofStripGrazing.boundaries[fieldId]~=nil))
 
     if trailerCount==0 and session ~= nil and session.storedClusters ~= nil and #session.storedClusters > 0 then
         if trailer ~= nil then
@@ -6622,8 +6680,8 @@ function DerwenFieldGrazing:consoleCommandWhyNot()
         return tostring(boundaryReason)
     end
     if not GoldenHoofStripGrazing.checkAnimals(clusters, fruitName) then
-        logInfo("Golden Hoof check: unload is blocked. Oilseed radish POC accepts sheep only.")
-        return "Oilseed radish POC accepts sheep only."
+        logInfo("Golden Hoof check: unload is blocked. Only sheep can graze oilseed radish.")
+        return "Only sheep can graze oilseed radish."
     end
     logInfo("Golden Hoof check: unload should be available here.")
     return "Unload available"
@@ -6780,7 +6838,8 @@ function DerwenFieldGrazing:consoleCommandTrailerScan()
         local info = getAnimalTrailerDebug(v)
         if info ~= nil then
             found = found + 1
-            logInfo("Trailer scan: vehicle='%s' spec=%s animals=%s clusters=%s currentAnimalType=%s supportsSheep=%s", tostring(info.vehicleName), tostring(info.specName), tostring(info.numAnimals), tostring(info.clusters), tostring(info.currentAnimalType), tostring(info.supportsSheep))
+            logInfo("Trailer scan: vehicle='%s' spec=%s animals=%s clusters=%s currentAnimalType=%s supportsSheep=%s", tostring(info.vehicleName),
+                tostring(info.specName), tostring(info.numAnimals), tostring(info.clusters), tostring(info.currentAnimalType), tostring(info.supportsSheep))
         else
             dbg("Trailer scan ignored vehicle without livestock spec: %s", tostring(v.getName ~= nil and v:getName() or v.xmlFilename))
         end
@@ -6844,7 +6903,7 @@ function DerwenFieldGrazing:getHerdingSessions(farmId, animalTypeIndex)
 end
 
 function DerwenFieldGrazing:prepareHerdingStart(session)
-    if session ~= nil and session.compartment ~= nil then return nil, "Use a trailer to reload a fenced POC flock." end
+    if session ~= nil and session.compartment ~= nil then return nil, "Use a livestock trailer to collect a fenced flock." end
     if g_server == nil or session == nil or session.storedClusters == nil or #session.storedClusters == 0 then
         return nil, "the grazing session has no stored animal clusters"
     end
@@ -6937,7 +6996,8 @@ function DerwenFieldGrazing:getHerdingDestinationDescriptor(x, z, farmId, animal
     local stripField = getFieldObjectAtWorldPosition(x, z)
     local stripId = getFieldId(stripField)
     local _, stripFruit = getFruitInfoAtWorldPosition(x, z)
-    if GoldenHoofStripGrazing.isRadish(stripFruit) or (stripId ~= nil and (GoldenHoofStripGrazing.boundaries[stripId] ~= nil or (self.sessions[stripId] ~= nil and self.sessions[stripId].compartment ~= nil))) then return nil end
+    if GoldenHoofStripGrazing.isRadish(stripFruit) or (stripId ~= nil and (GoldenHoofStripGrazing.boundaries[stripId] ~= nil or (self.sessions[stripId] ~= nil
+        and self.sessions[stripId].compartment ~= nil))) then return nil end
     if not ghHerdingSupportsAnimalType(animalTypeIndex) then return nil end
     local existing = self:getHerdingSessionAtPosition(x, z, farmId, animalTypeIndex)
     if existing ~= nil then
@@ -7050,9 +7110,9 @@ function DerwenFieldGrazing:prepareHerdingTransferImport(adapter, clusters, cont
     if type(clusters) ~= "table" or #clusters == 0 then return false, "destination import contains no clusters" end
 
     local session = adapter.session or adapter.template
-    if session ~= nil and (session.compartment ~= nil or GoldenHoofStripGrazing.isRadish(session.fruitName)) then return false, "Fenced POC sessions use trailer transfers." end
+    if session ~= nil and (session.compartment ~= nil or GoldenHoofStripGrazing.isRadish(session.fruitName)) then return false, "Use a livestock trailer to move animals in a fenced field." end
     local descriptor = adapter.descriptor or {}
-    if descriptor.fieldId ~= nil and GoldenHoofStripGrazing.boundaries[descriptor.fieldId] ~= nil then return false, "Fenced POC sessions use trailer transfers." end
+    if descriptor.fieldId ~= nil and GoldenHoofStripGrazing.boundaries[descriptor.fieldId] ~= nil then return false, "Use a livestock trailer to move animals in a fenced field." end
     local snapshot = nil
     if session ~= nil then
         snapshot = {

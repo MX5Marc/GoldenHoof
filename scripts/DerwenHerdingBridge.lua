@@ -657,7 +657,8 @@ if Bridge == nil then
 
         local activeTransaction = self.activeStopTransaction
         local activeOrigin = activeTransaction ~= nil and self.originAdapters[tonumber(activeTransaction.farmId) or 0] or nil
-        if activeTransaction ~= nil and activeOrigin ~= nil and activeOrigin.transferProviderId ~= nil and adapter.transferProviderId ~= nil and g_derwenFarming ~= nil and type(g_derwenFarming.executeTransferTransaction) == "function" then
+        if activeTransaction ~= nil and activeOrigin ~= nil and activeOrigin.transferProviderId ~= nil and adapter.transferProviderId ~= nil
+            and g_derwenFarming ~= nil and type(g_derwenFarming.executeTransferTransaction) == "function" then
             local group = activeTransaction.groups[adapter.id]
             if group == nil then
                 group = { adapter = adapter, clusters = {} }
@@ -690,7 +691,8 @@ if Bridge == nil then
             if g_currentMission ~= nil and g_currentMission.husbandrySystem ~= nil then
                 local realPlaceables = g_currentMission.husbandrySystem:getPlaceablesByFarm(adapter.farmId, adapter:getAnimalTypeIndex())
                 for _, placeable in pairs(realPlaceables or {}) do
-                    if placeable ~= nil and placeable.__derwenHerdingAdapter ~= true and placeable.addCluster ~= nil and (placeable.getNumOfFreeAnimalSlots == nil or placeable:getNumOfFreeAnimalSlots() > 0) then
+                    if placeable ~= nil and placeable.__derwenHerdingAdapter ~= true and placeable.addCluster ~= nil and (placeable.getNumOfFreeAnimalSlots == nil
+                        or placeable:getNumOfFreeAnimalSlots() > 0) then
                         local okReal = pcall(placeable.addCluster, placeable, cluster)
                         if okReal then
                             local clusterSystem = placeable.getClusterSystem ~= nil and placeable:getClusterSystem() or nil
@@ -1067,7 +1069,8 @@ if Bridge == nil then
 
         if bestDestination ~= nil then
             if g_currentMission ~= nil and g_currentMission.showBlinkingWarning ~= nil then
-                g_currentMission:showBlinkingWarning(string.format("Bring at least half of the remaining flock into the pasture before stopping herding (%d/%d inside)", bestDestinationCount, threshold), 4000)
+                g_currentMission:showBlinkingWarning(string.format("Bring at least half of the remaining flock into the pasture before stopping herding (%d/%d inside)",
+                    bestDestinationCount, threshold), 4000)
             end
             return false
         end

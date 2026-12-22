@@ -1,14 +1,33 @@
-<?xml version="1.0" encoding="utf-8" standalone="no" ?>
-<modDesc descVersion="110">
+<?xml version="1.0" encoding="utf-8"?>
+<modDesc descVersion="116">
     <author>Derwen Modding</author>
-    <version>0.3.14.1</version>
+    <version>1.0.0.0</version>
     <title>
         <en>Golden Hoof</en>
     </title>
     <description>
-        <en><![CDATA[Unload sheep from a compatible livestock trailer into owned winter cereal fields or harvested maize-stubble fields for temporary grazing. Golden Hoof uses the field as the grazing boundary, preserves real animal clusters, and uses native GIANTS animal visuals for animated sheep, lambs and goats. Winter cereals retain their seasonal and growth-stage grazing window. Maize is accepted only in its harvested cut/stubble state and provides a smaller residue feed allowance without removing the visible stubble. Grazing prioritises removing weeds at each feeding patch before any crop trampling is applied, helping the field benefit from sheep grazing while limiting yield loss. Grazing can also add small field benefits, and animals can be reloaded into a compatible trailer when grazing is finished. Livestock transfers are server-authoritative for multiplayer safety, with active grazing sessions synchronized to connected players. A basegame-style information HUD shows the flock, available feed, grazing cover and current status while the player is in an active field. Feed consumption follows the in-game environment clock, including accelerated time and sleeping. Grazing nutrition is applied to the real stored animals through their native health update, while wool, milk and other products remain husbandry-only. When Sheep Pasture Welfare is installed, each field receives a persistent welfare profile: condition can reduce the initial forage allowance, welfare pressure can influence the daily health factor, and Condition, Wetness, Poaching and Welfare are added to the information HUD. With Precision Farming active, grazing deposits a small organic-nitrogen reward into its nitrogen map; without Precision Farming, Golden Hoof retains its normal basegame fertiliser-state benefit. When Animal Herding Lite is installed, active Golden Hoof flocks can be manually herded between compatible husbandries and valid grazing fields while retaining their real animal-cluster data. The optional LSFM Animal Transport Pack integration can also move selected animals between the player's driven flock and valid Golden Hoof fields through the shared transaction contract.]]></en>
+        <en><![CDATA[Graze sheep and goats on your own fields. Take a livestock trailer into a suitable field and press R to unload. The flock uses the field boundary. Bring an empty trailer back when you are ready to move on.
+
+Graze young winter wheat, barley or oats from September to January while the growth stage allows. Harvested maize provides less feed, but the stubble stays visible. On eligible cereals, the flock grazes weeds before trampling the crop. Only sheep can graze leafy oilseed radish. Divide the field into strips with the Golden Hoof Fence Post first.
+
+The field display shows forage and flock status. Milk and wool production stay at the husbandry.
+
+Electric fence model by Eire Agri Modding.]]></en>
+        <de><![CDATA[Lass Schafe und Ziegen auf deinen eigenen Feldern weiden. Fahre mit einem Viehanhänger auf ein geeignetes Feld und drücke R zum Abladen. Die Feldgrenze begrenzt die Weide. Hole die Herde später mit einem leeren Anhänger ab.
+
+Junger Winterweizen, Gerste und Hafer können von September bis Januar beweidet werden, wenn die Wachstumsstufe passt. Auf abgeernteten Maisfeldern gibt es weniger Futter. Die Stoppeln bleiben sichtbar. Im Getreide fressen die Tiere zuerst Unkraut. Nur Schafe dürfen gut entwickelten Ölrettich beweiden. Teile das Feld vorher mit dem Golden Hoof Fence Post in Streifen.
+
+Die Feldanzeige zeigt Futtervorrat und Herdenstatus. Milch und Wolle werden weiterhin nur im Stall erzeugt.
+
+Modell des Elektrozauns von Eire Agri Modding.]]></de>
+        <fr><![CDATA[Faites pâturer vos moutons et vos chèvres dans vos champs. Entrez dans une parcelle adaptée avec une bétaillère et appuyez sur R pour décharger les animaux. Le troupeau reste dans les limites du champ. Revenez avec une bétaillère vide pour le récupérer.
+
+De septembre à janvier, les jeunes cultures de blé, d’orge et d’avoine peuvent être pâturées si leur stade de croissance le permet. Le maïs récolté fournit moins de nourriture et les chaumes restent visibles. Dans les céréales, le troupeau mange les mauvaises herbes en premier. Seuls les moutons peuvent pâturer le radis oléagineux bien feuillu. Délimitez les bandes au préalable avec le Golden Hoof Fence Post.
+
+Le panneau du champ indique les réserves de fourrage et l’état du troupeau. Le lait et la laine restent produits dans l’élevage.
+
+Modèle de clôture électrique par Eire Agri Modding.]]></fr>
     </description>
-    <contributor>Eire Agri Modding - for the electric fence model</contributor>
     <iconFilename>icon_GoldenHoof.dds</iconFilename>
     <multiplayer supported="true" />
     <extraSourceFiles>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <handTool type="ghFencePost">
+    <annotation>Golden Hoof | Temporary grazing fence post</annotation>
     <storeData>
         <name>Golden Hoof Fence Post</name>
         <functions><function>Place temporary grazing fences. Primary: start/finish. Secondary: cancel/remove.</function></functions>
