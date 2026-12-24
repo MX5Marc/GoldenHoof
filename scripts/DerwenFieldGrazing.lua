@@ -1,7 +1,7 @@
 DerwenFieldGrazing = DerwenFieldGrazing or {}
 
 DerwenFieldGrazing.MOD_NAME = "FS25_GoldenHoof"
-DerwenFieldGrazing.VERSION = "1.0.0.0"
+DerwenFieldGrazing.VERSION = "1.0.0.1"
 DerwenFieldGrazing.transferProviderId = "GoldenHoof.transfer"
 DerwenFieldGrazing.DEBUG = false
 DerwenFieldGrazing.GRAZE_INTERVAL_MS = 10000
@@ -5296,6 +5296,31 @@ function DerwenFieldGrazing:consoleCommandAnimDebug(enabled)
     return self.visualAnimationDebug and "on" or "off"
 end
 
+-- Read the live age curve only on a status request. A mature target is not
+-- the expected weight of young stock. Never retain API handles across loads.
+function DerwenFieldGrazing.logRLRMGrowth(session)
+    local api = RealisticLivestockAPI
+    if type(api) ~= "table" or type(api.API_VERSION) ~= "number" or api.API_VERSION < 2
+        or type(api.isReady) ~= "function" or type(api.describeAnimal) ~= "function" then return end
+    local ok, ready = pcall(api.isReady)
+    if not ok or not ready then return end
+
+    local count, total, lowest = 0, 0, math.huge
+    for _, animal in ipairs(session.storedClusters or {}) do
+        local read, info = pcall(api.describeAnimal, animal)
+        if read and type(info) == "table" and type(info.weight) == "number" and info.weight >= 0
+            and type(info.normalWeight) == "number" and info.normalWeight > 0 and info.normalWeight < math.huge then
+            local percent = 100 * info.weight / info.normalWeight
+            if percent < math.huge then
+                count, total, lowest = count + 1, total + percent, math.min(lowest, percent)
+            end
+        end
+    end
+    if count > 0 then
+        logInfo("RLRM weight for age (%d animals measured): average=%.1f%% of normal, lowest=%.1f%%", count, total / count, lowest)
+    end
+end
+
 function DerwenFieldGrazing:consoleCommandStatus()
     logInfo("Benefit setting=%s", getBenefitSettingText())
     local count = 0
@@ -5327,6 +5352,7 @@ function DerwenFieldGrazing:consoleCommandStatus()
             session.remainingFeedLitres or 0, session.dailyIntakeUsedLitres or 0, dailyCap, (tonumber(session.lastNutritionFoodFactor) or 1) * 100,
             tonumber(session.healthUpdateCount) or 0, session.damagePatches or 0, session.weedPatches or 0, fertilityText, fertilityModeText,
             session.fertilityPatches or 0, session.visualSheepCount or 0, getSessionSearchRadius(session), tostring(windowText))
+        DerwenFieldGrazing.logRLRMGrowth(session)
         if windowReason ~= nil then
             logInfo("Field %s note: %s Load-back remains available with a compatible livestock trailer.", tostring(session.fieldId), tostring(windowReason))
         end
