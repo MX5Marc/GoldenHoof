@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<modDesc descVersion="116">
+<modDesc descVersion="117">
     <author>Derwen Modding</author>
-    <version>1.0.0.0</version>
+    <version>1.0.0.1</version>
     <title>
         <en>Golden Hoof</en>
     </title>
@@ -14,7 +14,10 @@ Graze young winter wheat, barley or oats from September to January while the gro
 
 The field display shows forage and flock status. Milk and wool production stay at the husbandry.
 
-Electric fence model by Eire Agri Modding.]]></en>
+Electric fence model by Eire Agri Modding.
+
+Changelog 1.0.0.1
+- The drFGStatus command now compares grazing animals with the normal weight for their age in RLRM 1.5.]]></en>
         <de><![CDATA[Mod for Farming Simulator  |  Derwen Modding Licence v1.0 (modDesc.xml)
 
 Lass Schafe und Ziegen auf deinen eigenen Feldern weiden. Fahre mit einem Viehanhänger auf ein geeignetes Feld und drücke R zum Abladen. Die Feldgrenze begrenzt die Weide. Hole die Herde später mit einem leeren Anhänger ab.
@@ -23,7 +26,10 @@ Junger Winterweizen, Gerste und Hafer können von September bis Januar beweidet 
 
 Die Feldanzeige zeigt Futtervorrat und Herdenstatus. Milch und Wolle werden weiterhin nur im Stall erzeugt.
 
-Modell des Elektrozauns von Eire Agri Modding.]]></de>
+Modell des Elektrozauns von Eire Agri Modding.
+
+Changelog 1.0.0.1
+- Der Befehl drFGStatus vergleicht das Gewicht der Weidetiere mit dem Normalgewicht für ihr Alter in RLRM 1.5.]]></de>
         <fr><![CDATA[Mod for Farming Simulator  |  Derwen Modding Licence v1.0 (modDesc.xml)
 
 Faites pâturer vos moutons et vos chèvres dans vos champs. Entrez dans une parcelle adaptée avec une bétaillère et appuyez sur R pour décharger les animaux. Le troupeau reste dans les limites du champ. Revenez avec une bétaillère vide pour le récupérer.
@@ -32,7 +38,10 @@ De septembre à janvier, les jeunes cultures de blé, d’orge et d’avoine peu
 
 Le panneau du champ indique les réserves de fourrage et l’état du troupeau. Le lait et la laine restent produits dans l’élevage.
 
-Modèle de clôture électrique par Eire Agri Modding.]]></fr>
+Modèle de clôture électrique par Eire Agri Modding.
+
+Changelog 1.0.0.1
+- La commande drFGStatus compare le poids des animaux au pâturage au poids normal pour leur âge dans RLRM 1.5.]]></fr>
     </description>
     <iconFilename>icon_GoldenHoof.dds</iconFilename>
     <multiplayer supported="true" />
